@@ -1,0 +1,47 @@
+version: 2
+
+project_name: nudge
+
+builds:
+  - main: ./cmd/nudge
+    binary: nudge
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - darwin
+      - linux
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w
+      - -X main.version={{.Version}}
+      - -X main.commit={{.ShortCommit}}
+
+archives:
+  - format: tar.gz
+    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+
+brews:
+  - repository:
+      owner: Dotsquare-Labs
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    homepage: "https://nudge.sh"
+    description: "Get a text when your script finishes. CLI companion for nudge.sh."
+    license: "MIT"
+    install: |
+      bin.install "nudge"
+    test: |
+      assert_match "nudge", shell_output("#{bin}/nudge --version")
+
+checksum:
+  name_template: "checksums.txt"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"

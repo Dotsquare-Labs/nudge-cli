@@ -1,0 +1,13 @@
+# Binary
+/nudge
+
+# Build output
+dist/
+
+# Test output
+coverage.out
+
+# IDE
+.idea/
+.vscode/
+*.swp
